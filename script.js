@@ -39,9 +39,7 @@ async function handleSubmit(e) {
   if (convertedAmount === null) {
     convertResultEl.textContent = "Conversion failed 😢";
   } else {
-    convertResultEl.textContent = `${amount} ${from} = ${convertedAmount.toFixed(
-      2
-    )} ${to}`;
+    convertResultEl.textContent = `${amount.toLocaleString()} ${from} = ${convertedAmount.toLocaleString()} ${to}`;
   }
 }
 

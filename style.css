@@ -1,9 +1,9 @@
 @import url(https://fonts.googleapis.com/css?family=Poppins:100,100italic,200,200italic,300,300italic,regular,italic,500,500italic,600,600italic,700,700italic,800,800italic,900,900italic);
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: "Poppins", sans-serif;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
 }
 :root {
   --bg-primary: #0f172a;
@@ -16,80 +16,138 @@
   --accent-hover: #2563eb;
 }
 .container {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: var(--bg-primary);
-    padding: 2rem;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-primary);
+  padding: 2rem;
 }
 .main-container {
-    padding: 2rem;
-    border-radius: 10px;
-    background-color: var(--bg-secondary);
+  padding: 2rem;
+  border-radius: 10px;
+  background-color: var(--bg-secondary);
+  max-width: 450px;
+  width: 100%;
 }
 .main-container h1 {
-    color: var(--text-primary);
-    margin-bottom: 1.5rem;
-    padding: 0 5px;
-    font-size: 2rem;
+  color: var(--text-primary);
+  margin-bottom: 1.5rem;
+  text-align: center;
+  font-size: 2.1rem;
 }
 form {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 form .input-group {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 form .input-group label {
-    color: var(--text-secondary);
-    font-weight: 500;
-    font-size: 17px;
+  color: var(--text-secondary);
+  font-weight: 500;
+  font-size: 17px;
 }
 form .input-group input {
-    padding: 10px;
-    color: var(--text-secondary);
-    background-color: var(--bg-input);
-    border: 1px solid var(--border-color);
-    border-radius: 5px;
-    font-weight: 400;
-    font-size: 16px;
-    outline: none;
+  padding: 10px;
+  color: var(--text-secondary);
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+  font-weight: 400;
+  font-size: 16px;
+  outline: none;
 }
 form .input-group input::placeholder {
-    color: var(--text-secondary);
+  color: var(--text-secondary);
 }
 form .input-group select {
-    padding: 10px;
+  padding: 10px;
+  color: var(--text-secondary);
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+  font-weight: 400;
+  font-size: 16px;
+  outline: none;
+  cursor: pointer;
+}
+form button {
+  color: var(--text-primary);
+  background-color: var(--accent-primary);
+  font-weight: 500;
+  font-size: 17px;
+  padding: 10px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-bottom: 25px;
+  margin-top: 10px;
+  transition: all 0.3s;
+}
+form button:hover {
+  background-color: var(--accent-hover);
+}
+.convert-result {
+  text-align: center;
+  font-size: 21px;
+  color: var(--text-primary);
+}
+
+@media (max-width: 480px) {
+  .main-container h1 {
+    text-align: center;
+    font-size: 1.8rem;
+  }
+}
+@media (max-width: 420px) {
+  .main-container h1 {
+    text-align: center;
+    font-size: 1.4rem;
+  }
+}
+@media (max-width: 350px) {
+  .main-container h1 {
+    text-align: center;
+    font-size: 18px;
+  }
+  .convert-result {
+    font-size: 16px;
+  }
+  form .input-group label {
+    color: var(--text-secondary);
+    font-weight: 500;
+    font-size: 15px;
+  }
+  form .input-group input {
+    padding: 5px 10px;
     color: var(--text-secondary);
     background-color: var(--bg-input);
     border: 1px solid var(--border-color);
     border-radius: 5px;
     font-weight: 400;
-    font-size: 16px;
+    font-size: 15px;
     outline: none;
-    cursor: pointer;
+  }
+  form .input-group input::placeholder {
+    color: var(--text-secondary);
+  }
+  form .input-group select {
+    padding: 5px 10px;
+  }
+  form button {
+    padding: 5px;
+    font-size: 15px;
+  }
 }
-form button {
-    color: var(--text-primary);
-    background-color: var(--accent-primary);
-    font-weight: 500;
-    font-size: 17px;
-    padding: 10px;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    margin-bottom: 25px;
-    transition: all 0.3s;
-}
-form button:hover {
-    background-color: var(--accent-hover);
-}
-.convert-result {
-    text-align: center;
-    font-size: 21px;
-    color: var(--text-primary);
+@media (max-width: 320px) {
+    .main-container {
+        padding: 1.5rem;
+    }
+    .main-container h1 {
+        font-size: 16px;
+    }
 }
