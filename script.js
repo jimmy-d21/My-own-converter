@@ -30,5 +30,41 @@ async function handleSubmit(e) {
     return;
   }
 
-  
+  const from = currencyFromEl.value;
+  const to = currencyToEl.value;
+
+  // Get the rate between currencies
+  const convertedAmount = await convertCurrency(amount, from, to);
+
+  if (convertedAmount === null) {
+    convertResultEl.textContent = "Conversion failed 😢";
+  } else {
+    convertResultEl.textContent = `${amount} ${from} = ${convertedAmount.toFixed(
+      2
+    )} ${to}`;
+  }
+}
+
+// Convert currency
+async function convertCurrency(amount, from, to) {
+  try {
+    // Fetch rates from base currency
+    const response = await fetch(`https://open.er-api.com/v6/latest/${from}`);
+    if (!response.ok) throw new Error(`HTTP error! Status: ${response.status}`);
+
+    const data = await response.json();
+
+    // Access rate directly from response
+    const rateTo = data.rates[to];
+
+    if (!rateTo) {
+      console.error("Currency not found:", to);
+      return null;
+    }
+
+    return amount * rateTo; // Conversion result
+  } catch (err) {
+    console.error("Error fetching rate:", err);
+    return null;
+  }
 }
